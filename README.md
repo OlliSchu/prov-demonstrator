@@ -90,6 +90,6 @@ The code in [`scripts/`](scripts/) and [`tests/`](tests/) is [MIT](LICENSE). The
 
 ## Cite as
 
-Schulz, O. (2026). _PROV Demonstrator: Provenance patterns for spatial statements_ (Version 0.1.0) [Data set]. Zenodo.
+Schulz, O. (2026). _PROV Demonstrator: Provenance patterns for spatial statements_ (Version 0.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24606221
 
 [`CITATION.cff`](CITATION.cff) contains the same metadata in a machine-readable format.
