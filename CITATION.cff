@@ -65,20 +65,6 @@ references:
       name: CEUR-WS.org
     url: "https://ceur-ws.org/Vol-3213/paper08.pdf"
   - type: conference-paper
-    title: "bcfOWL: A BIM Collaboration Ontology"
-    authors:
-      - family-names: Schulz
-        given-names: Oliver
-      - family-names: Oraskari
-        given-names: Jyrki
-      - family-names: Beetz
-        given-names: Jakob
-    collection-title: "Proceedings of the 9th Linked Data in Architecture and Construction Workshop"
-    start: 142
-    end: 153
-    year: 2021
-    url: "https://linkedbuildingdata.net/ldac2021/files/papers/CIB_W78_2021_paper_122.pdf"
-  - type: conference-paper
     title: "Lessons Learned from Designing and Using bcfOWL"
     authors:
       - family-names: Schulz

@@ -40,12 +40,6 @@
       "resource_type": "publication-conferencepaper"
     },
     {
-      "identifier": "https://linkedbuildingdata.net/ldac2021/files/papers/CIB_W78_2021_paper_122.pdf",
-      "relation": "references",
-      "scheme": "url",
-      "resource_type": "publication-conferencepaper"
-    },
-    {
       "identifier": "https://ceur-ws.org/Vol-3633/paper2.pdf",
       "relation": "references",
       "scheme": "url",
