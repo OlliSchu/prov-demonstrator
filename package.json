@@ -10,6 +10,7 @@
   },
   "scripts": {
     "query": "node scripts/query.mjs",
+    "results": "node scripts/results.mjs",
     "counts": "node scripts/counts.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

@@ -11,9 +11,9 @@ abstract: >-
   Direct Provenance (RDF 1.1, one new resource per revision) and Reified
   Provenance (RDF 1.2 triple terms, asserted-current). It contains the
   Turtle snapshot of each step, the SPARQL queries with their expected
-  results, a SPARQL query that counts domain and provenance triples, two
-  command-line tools that run the queries and count the triples in a local
-  Oxigraph store, and the tests.
+  results, a SPARQL query that counts domain and provenance triples, the
+  CSV results, three command-line tools that run the queries, save the CSV
+  results, and count the triples in a local Oxigraph store, and the tests.
 authors:
   - family-names: Schulz
     given-names: Oliver

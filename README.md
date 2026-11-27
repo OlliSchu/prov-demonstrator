@@ -7,7 +7,7 @@ The repository compares two provenance patterns with the same scenario:
 - **Direct Provenance** (RDF 1.1) gives each revised resource a new IRI. The new version points to the old version with `prov:wasRevisionOf`. Revisions are non-cascading: only the revised resource gets a new IRI. A resource that refers to it keeps its IRI and gets one more link, for example one more `spot:hasAppearance`.
 - **Reified Provenance** (RDF 1.2) uses the asserted-current variant. Only the current statements are asserted. Superseded statements stay as triple terms of their reifiers. Reification is lazy: a statement gets a reifier only when a step changes or removes it. The new statement of that step also gets a reifier. A statement without a reifier belongs to the activity that generated its resource.
 
-Run the queries, read the results in the terminal, and compare the triple counts.
+Run the queries, read the results in the terminal, save them as CSV, and compare the triple counts.
 
 ## Scenario
 
@@ -29,16 +29,18 @@ npm install
 npm run query -- data/reified.ttl queries/reified/cq-p1-current.sparql
 ```
 
-The command loads the graph into an in-memory [Oxigraph](https://github.com/oxigraph/oxigraph) store. It prints the results as SPARQL JSON. It does not need a server.
+The command loads the graph into an in-memory [Oxigraph](https://github.com/oxigraph/oxigraph) store. It prints the results as a table and writes them to `results/<variant>/<query-name>.csv`. It does not need a server.
 
-| Query | Question                                                                        | Direct                                                                                                                                | Reified                                                                                                                                  |
-| ----- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| CQ-P1 | What is the current state of a space and of the resources that describe it?     | [SPARQL](queries/direct/cq-p1-current.sparql)<br>`npm run query -- data/direct.ttl queries/direct/cq-p1-current.sparql`               | [SPARQL](queries/reified/cq-p1-current.sparql)<br>`npm run query -- data/reified.ttl queries/reified/cq-p1-current.sparql`               |
-| CQ-P2 | Which spatial statements changed, when, by whom, and from which value to which? | [SPARQL](queries/direct/cq-p2-revisions.sparql)<br>`npm run query -- data/direct.ttl queries/direct/cq-p2-revisions.sparql`           | [SPARQL](queries/reified/cq-p2-revisions.sparql)<br>`npm run query -- data/reified.ttl queries/reified/cq-p2-revisions.sparql`           |
-| CQ-P3 | How was the space spatially described at a given time?                          | [SPARQL](queries/direct/cq-p3-specific-time.sparql)<br>`npm run query -- data/direct.ttl queries/direct/cq-p3-specific-time.sparql`   | [SPARQL](queries/reified/cq-p3-specific-time.sparql)<br>`npm run query -- data/reified.ttl queries/reified/cq-p3-specific-time.sparql`   |
-| CQ-P4 | Who made a given spatial statement, and on which sources was it based?          | [SPARQL](queries/direct/cq-p4-statement-prov.sparql)<br>`npm run query -- data/direct.ttl queries/direct/cq-p4-statement-prov.sparql` | [SPARQL](queries/reified/cq-p4-statement-prov.sparql)<br>`npm run query -- data/reified.ttl queries/reified/cq-p4-statement-prov.sparql` |
+| Query | Question                                                                        | Direct                                                                                                                                                                                 | Reified                                                                                                                                                                                    |
+| ----- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CQ-P1 | What is the current state of a space and of the resources that describe it?     | [SPARQL](queries/direct/cq-p1-current.sparql) · [CSV](results/direct/cq-p1-current.csv)<br>`npm run query -- data/direct.ttl queries/direct/cq-p1-current.sparql`                      | [SPARQL](queries/reified/cq-p1-current.sparql) · [CSV](results/reified/cq-p1-current.csv)<br>`npm run query -- data/reified.ttl queries/reified/cq-p1-current.sparql`                      |
+| CQ-P2 | Which spatial statements changed, when, by whom, and from which value to which? | [SPARQL](queries/direct/cq-p2-revisions.sparql) · [CSV](results/direct/cq-p2-revisions.csv)<br>`npm run query -- data/direct.ttl queries/direct/cq-p2-revisions.sparql`                | [SPARQL](queries/reified/cq-p2-revisions.sparql) · [CSV](results/reified/cq-p2-revisions.csv)<br>`npm run query -- data/reified.ttl queries/reified/cq-p2-revisions.sparql`                |
+| CQ-P3 | How was the space spatially described at a given time?                          | [SPARQL](queries/direct/cq-p3-specific-time.sparql) · [CSV](results/direct/cq-p3-specific-time.csv)<br>`npm run query -- data/direct.ttl queries/direct/cq-p3-specific-time.sparql`    | [SPARQL](queries/reified/cq-p3-specific-time.sparql) · [CSV](results/reified/cq-p3-specific-time.csv)<br>`npm run query -- data/reified.ttl queries/reified/cq-p3-specific-time.sparql`    |
+| CQ-P4 | Who made a given spatial statement, and on which sources was it based?          | [SPARQL](queries/direct/cq-p4-statement-prov.sparql) · [CSV](results/direct/cq-p4-statement-prov.csv)<br>`npm run query -- data/direct.ttl queries/direct/cq-p4-statement-prov.sparql` | [SPARQL](queries/reified/cq-p4-statement-prov.sparql) · [CSV](results/reified/cq-p4-statement-prov.csv)<br>`npm run query -- data/reified.ttl queries/reified/cq-p4-statement-prov.sparql` |
 
-Pass one Turtle file and one SPARQL file at a time. Use the final graph of the same variant as the query folder.
+Pass one Turtle file and one SPARQL file at a time. Use the final graph of the same variant as the query folder. Pass a third argument to choose a different CSV path.
+
+To run all eight queries and save all CSV files in [`results/`](results/), run `npm run results`.
 
 ## Triple counts
 
@@ -48,7 +50,7 @@ To count the triples of each step, run:
 npm run counts
 ```
 
-The command prints this table:
+The command prints this table and writes it to [`results/triple-counts-by-step.csv`](results/triple-counts-by-step.csv):
 
 | Step | Direct +/− | Domain | Prov |   Σ | Reified +/− | Domain | Prov |   Σ |
 | ---: | ---------: | -----: | ---: | --: | ----------: | -----: | ---: | --: |
@@ -67,6 +69,7 @@ Run `npm test` to run all tests. The tests do these checks:
 - They make sure that each Direct snapshot keeps all triples of the previous snapshot.
 - They make sure that each triple that Reified removes stays as the triple term of one reifier.
 - They compare the triple counts with the table above.
+- They make sure that the CSV files in [`results/`](results/) are up to date. If you change a query or a graph on purpose, run `npm run results`.
 
 Run `npm run test:cq` to run only the competency questions. If you change a query or a graph on purpose, run `CQ_UPDATE=1 npm run test:cq`. Then read the diff of the expected files before you commit.
 
@@ -83,7 +86,7 @@ The SPOT ontologies were developed during the SPP 100+ Raumlink and Spatio-B-RAG
 
 Oliver Schulz developed this repository with the aid of agentic coding tools (Claude). All content is the responsibility of Oliver Schulz, [Design Computation, RWTH Aachen University](https://dc.rwth-aachen.de/).
 
-The code in [`scripts/`](scripts/) and [`tests/`](tests/) is [MIT](LICENSE). The graphs in [`data/`](data/) and the queries and expected results in [`queries/`](queries/) are [CC BY 4.0](LICENSE-DATA).
+The code in [`scripts/`](scripts/) and [`tests/`](tests/) is [MIT](LICENSE). The graphs in [`data/`](data/), the queries and expected results in [`queries/`](queries/), and the CSV results in [`results/`](results/) are [CC BY 4.0](LICENSE-DATA).
 
 ## Cite as
 

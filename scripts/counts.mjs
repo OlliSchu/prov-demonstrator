@@ -1,7 +1,10 @@
 import { readFileSync } from "node:fs";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { Store } from "oxigraph";
+
+import { writeCsv } from "./query.mjs";
 
 const ROOT = new URL("../", import.meta.url);
 const COUNT_QUERY = readFileSync(
@@ -75,6 +78,22 @@ function formatTable(rows) {
   return lines.join("\n");
 }
 
+export const COUNTS_CSV = fileURLToPath(
+  new URL("results/triple-counts-by-step.csv", ROOT),
+);
+
+// One CSV row per variant and step, with CRLF line ends as in SPARQL CSV.
+export function countsCsv(rows) {
+  const columns = ["variant", "step", "added", "removed", "domain", "prov"];
+  columns.push("total");
+  return [columns, ...rows.map((row) => columns.map((name) => row[name]))]
+    .map((cells) => `${cells.join(",")}\r\n`)
+    .join("");
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  console.log(formatTable(countSteps()));
+  const rows = countSteps();
+  writeCsv(COUNTS_CSV, countsCsv(rows));
+  console.log(formatTable(rows));
+  console.log(`CSV saved to ${path.relative(process.cwd(), COUNTS_CSV)}`);
 }

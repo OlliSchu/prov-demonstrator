@@ -1,0 +1,9 @@
+variant,step,added,removed,domain,prov,total
+direct,1,137,0,108,29,137
+direct,2,41,0,132,46,178
+direct,3,21,0,137,62,199
+direct,4,13,0,142,70,212
+reified,1,137,0,108,29,137
+reified,2,41,4,108,66,174
+reified,3,52,7,102,117,219
+reified,4,11,1,102,127,229

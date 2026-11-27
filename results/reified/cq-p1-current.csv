@@ -1,0 +1,6 @@
+appearance,p,o
+http://example.org/scene/ap_1,http://www.w3.org/ns/prov#wasGeneratedBy,http://example.org/scene/act_1
+http://example.org/scene/ap_1,https://w3id.org/gom#hasTransformationMatrix,"[1,0,0,0,0,1,0,0,0,0,1,0,-1.907,2.213,-0.887,1]"
+http://example.org/scene/ap_1,https://w3id.org/spot#appearsIn,http://example.org/scene/room_1
+http://example.org/scene/ap_1,http://www.w3.org/1999/02/22-rdf-syntax-ns#type,http://www.w3.org/ns/prov#Entity
+http://example.org/scene/ap_1,http://www.w3.org/1999/02/22-rdf-syntax-ns#type,https://w3id.org/spot#EntityAppearance

@@ -1,0 +1,13 @@
+s,p,o
+http://example.org/scene/ap_1,https://w3id.org/spot#appearsIn,http://example.org/scene/room_1
+http://example.org/scene/ap_1,https://w3id.org/spot/am#hasAxisMapping,http://example.org/scene/am_z
+http://example.org/scene/ap_1,https://w3id.org/spot/am#hasAxisMapping,http://example.org/scene/am_y
+http://example.org/scene/ap_1,https://w3id.org/spot/am#hasAxisMapping,http://example.org/scene/am_x
+http://example.org/scene/ap_1,https://w3id.org/spot/am#hasBoundaryPointMapping,http://example.org/scene/bpm_y_max
+http://example.org/scene/ap_1,https://w3id.org/spot/am#hasBoundaryPointMapping,http://example.org/scene/bpm_y_min
+http://example.org/scene/ap_1,https://w3id.org/spot/am#hasBoundaryPointMapping,http://example.org/scene/bpm_x_max
+http://example.org/scene/ap_1,https://w3id.org/spot/am#hasBoundaryPointMapping,http://example.org/scene/bpm_x_min
+http://example.org/scene/bpm_x_max,https://w3id.org/reloc#containedInLeft,http://example.org/scene/room_1
+http://example.org/scene/bpm_x_min,https://w3id.org/reloc#containedInLeft,http://example.org/scene/room_1
+http://example.org/scene/bpm_y_max,https://w3id.org/reloc#containedInRear,http://example.org/scene/room_1
+http://example.org/scene/bpm_y_min,https://w3id.org/reloc#containedInRear,http://example.org/scene/room_1
