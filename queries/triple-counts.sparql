@@ -1,0 +1,28 @@
+# triple-counts: Count the domain triples and the provenance triples of one graph.
+#
+# A triple is a provenance triple if one of these conditions is true:
+# - Its predicate is in the PROV-O namespace.
+# - Its subject is a reifier (a subject of rdf:reifies). This includes the
+#   rdf:reifies triples.
+# - Its subject is a prov:Activity or a prov:Agent.
+# All other triples are domain triples. This includes the class assertion
+# a prov:Entity on domain resources. A triple with a triple term counts as
+# one triple.
+
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT (COUNT(*) AS ?total) (SUM(?isProv) AS ?prov) (COUNT(*) - SUM(?isProv) AS ?domain)
+WHERE {
+  ?s ?p ?o .
+  BIND(
+    IF(
+      STRSTARTS(STR(?p), STR(prov:))
+        || EXISTS { ?s rdf:reifies ?triple }
+        || EXISTS { ?s a prov:Activity }
+        || EXISTS { ?s a prov:Agent },
+      1,
+      0
+    ) AS ?isProv
+  )
+}

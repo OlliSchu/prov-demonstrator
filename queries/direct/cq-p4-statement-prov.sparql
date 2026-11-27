@@ -1,0 +1,30 @@
+# CQ-P4: Given a spatial statement, who made it, and on which sources was it based?
+#
+# Variant: direct provenance (RDF 1.1).
+# The statement is (ex:bpm_v2_x_min reloc:containedInLeft ex:room_1). The query
+# follows prov:wasRevisionOf back to the first resource that made the statement.
+
+PREFIX prov:  <http://www.w3.org/ns/prov#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX reloc: <https://w3id.org/reloc#>
+PREFIX ex:    <http://example.org/scene/>
+
+SELECT ?origin ?agent ?agentLabel ?activity ?actLabel ?time ?source
+WHERE {
+  VALUES (?s ?p ?o) { (ex:bpm_v2_x_min reloc:containedInLeft ex:room_1) }
+  ?s ?p ?o .
+
+  ?s prov:wasRevisionOf* ?origin .
+  ?origin ?p ?o .
+  FILTER NOT EXISTS {
+    ?origin prov:wasRevisionOf ?pred .
+    ?pred ?p ?o .
+  }
+
+  ?origin prov:wasGeneratedBy ?activity .
+  ?activity rdfs:label ?actLabel ;
+            prov:endedAtTime ?time ;
+            prov:wasAssociatedWith ?agent ;
+            prov:used ?source .
+  ?agent rdfs:label ?agentLabel .
+}

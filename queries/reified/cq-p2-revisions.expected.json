@@ -1,0 +1,134 @@
+[
+  {
+    "agentOld": "http://example.org/scene/agent_1",
+    "agent": "http://example.org/scene/agent_1",
+    "time": "2025-01-20T14:02:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "activity": "http://example.org/scene/act_2",
+    "o_new": "http://example.org/scene/room_1",
+    "p_new": "https://w3id.org/reloc#containedInLeft",
+    "s": "http://example.org/scene/bpm_x_max",
+    "o_old": "http://example.org/scene/room_1",
+    "p_old": "https://w3id.org/reloc#containedIn"
+  },
+  {
+    "agentOld": "http://example.org/scene/agent_1",
+    "agent": "http://example.org/scene/agent_1",
+    "time": "2025-01-20T14:02:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "activity": "http://example.org/scene/act_2",
+    "o_new": "http://example.org/scene/room_1",
+    "p_new": "https://w3id.org/reloc#containedInLeft",
+    "s": "http://example.org/scene/bpm_x_min",
+    "o_old": "http://example.org/scene/room_1",
+    "p_old": "https://w3id.org/reloc#containedIn"
+  },
+  {
+    "agentOld": "http://example.org/scene/agent_1",
+    "agent": "http://example.org/scene/agent_1",
+    "time": "2025-01-20T14:02:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "activity": "http://example.org/scene/act_2",
+    "o_new": "http://example.org/scene/room_1",
+    "p_new": "https://w3id.org/reloc#containedInRear",
+    "s": "http://example.org/scene/bpm_y_max",
+    "o_old": "http://example.org/scene/room_1",
+    "p_old": "https://w3id.org/reloc#containedIn"
+  },
+  {
+    "agentOld": "http://example.org/scene/agent_1",
+    "agent": "http://example.org/scene/agent_1",
+    "time": "2025-01-20T14:02:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "activity": "http://example.org/scene/act_2",
+    "o_new": "http://example.org/scene/room_1",
+    "p_new": "https://w3id.org/reloc#containedInRear",
+    "s": "http://example.org/scene/bpm_y_min",
+    "o_old": "http://example.org/scene/room_1",
+    "p_old": "https://w3id.org/reloc#containedIn"
+  },
+  {
+    "agentOld": "http://example.org/scene/agent_1",
+    "agent": "http://example.org/scene/agent_2",
+    "time": "2026-05-04T08:41:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "activity": "http://example.org/scene/act_3",
+    "o_new": "[1,0,0,0,0,1,0,0,0,0,1,0,-1.842,2.107,-0.913,1]^^https://w3id.org/gom#columnMajorArray",
+    "p_new": "https://w3id.org/gom#hasTransformationMatrix",
+    "s": "http://example.org/scene/ap_1",
+    "o_old": "http://example.org/scene/bpm_y_max",
+    "p_old": "https://w3id.org/spot/am#hasBoundaryPointMapping"
+  },
+  {
+    "agentOld": "http://example.org/scene/agent_1",
+    "agent": "http://example.org/scene/agent_2",
+    "time": "2026-05-04T08:41:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "activity": "http://example.org/scene/act_3",
+    "o_new": "[1,0,0,0,0,1,0,0,0,0,1,0,-1.842,2.107,-0.913,1]^^https://w3id.org/gom#columnMajorArray",
+    "p_new": "https://w3id.org/gom#hasTransformationMatrix",
+    "s": "http://example.org/scene/ap_1",
+    "o_old": "http://example.org/scene/bpm_y_min",
+    "p_old": "https://w3id.org/spot/am#hasBoundaryPointMapping"
+  },
+  {
+    "agentOld": "http://example.org/scene/agent_1",
+    "agent": "http://example.org/scene/agent_2",
+    "time": "2026-05-04T08:41:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "activity": "http://example.org/scene/act_3",
+    "o_new": "[1,0,0,0,0,1,0,0,0,0,1,0,-1.842,2.107,-0.913,1]^^https://w3id.org/gom#columnMajorArray",
+    "p_new": "https://w3id.org/gom#hasTransformationMatrix",
+    "s": "http://example.org/scene/ap_1",
+    "o_old": "http://example.org/scene/bpm_x_max",
+    "p_old": "https://w3id.org/spot/am#hasBoundaryPointMapping"
+  },
+  {
+    "agentOld": "http://example.org/scene/agent_1",
+    "agent": "http://example.org/scene/agent_2",
+    "time": "2026-05-04T08:41:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "activity": "http://example.org/scene/act_3",
+    "o_new": "[1,0,0,0,0,1,0,0,0,0,1,0,-1.842,2.107,-0.913,1]^^https://w3id.org/gom#columnMajorArray",
+    "p_new": "https://w3id.org/gom#hasTransformationMatrix",
+    "s": "http://example.org/scene/ap_1",
+    "o_old": "http://example.org/scene/bpm_x_min",
+    "p_old": "https://w3id.org/spot/am#hasBoundaryPointMapping"
+  },
+  {
+    "agentOld": "http://example.org/scene/agent_1",
+    "agent": "http://example.org/scene/agent_2",
+    "time": "2026-05-04T08:41:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "activity": "http://example.org/scene/act_3",
+    "o_new": "[1,0,0,0,0,1,0,0,0,0,1,0,-1.842,2.107,-0.913,1]^^https://w3id.org/gom#columnMajorArray",
+    "p_new": "https://w3id.org/gom#hasTransformationMatrix",
+    "s": "http://example.org/scene/ap_1",
+    "o_old": "http://example.org/scene/am_z",
+    "p_old": "https://w3id.org/spot/am#hasAxisMapping"
+  },
+  {
+    "agentOld": "http://example.org/scene/agent_1",
+    "agent": "http://example.org/scene/agent_2",
+    "time": "2026-05-04T08:41:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "activity": "http://example.org/scene/act_3",
+    "o_new": "[1,0,0,0,0,1,0,0,0,0,1,0,-1.842,2.107,-0.913,1]^^https://w3id.org/gom#columnMajorArray",
+    "p_new": "https://w3id.org/gom#hasTransformationMatrix",
+    "s": "http://example.org/scene/ap_1",
+    "o_old": "http://example.org/scene/am_y",
+    "p_old": "https://w3id.org/spot/am#hasAxisMapping"
+  },
+  {
+    "agentOld": "http://example.org/scene/agent_1",
+    "agent": "http://example.org/scene/agent_2",
+    "time": "2026-05-04T08:41:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "activity": "http://example.org/scene/act_3",
+    "o_new": "[1,0,0,0,0,1,0,0,0,0,1,0,-1.842,2.107,-0.913,1]^^https://w3id.org/gom#columnMajorArray",
+    "p_new": "https://w3id.org/gom#hasTransformationMatrix",
+    "s": "http://example.org/scene/ap_1",
+    "o_old": "http://example.org/scene/am_x",
+    "p_old": "https://w3id.org/spot/am#hasAxisMapping"
+  },
+  {
+    "agentOld": "http://example.org/scene/agent_2",
+    "agent": "http://example.org/scene/agent_2",
+    "time": "2026-06-11T09:20:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "activity": "http://example.org/scene/act_4",
+    "o_new": "[1,0,0,0,0,1,0,0,0,0,1,0,-1.907,2.213,-0.887,1]^^https://w3id.org/gom#columnMajorArray",
+    "p_new": "https://w3id.org/gom#hasTransformationMatrix",
+    "s": "http://example.org/scene/ap_1",
+    "o_old": "[1,0,0,0,0,1,0,0,0,0,1,0,-1.842,2.107,-0.913,1]^^https://w3id.org/gom#columnMajorArray",
+    "p_old": "https://w3id.org/gom#hasTransformationMatrix"
+  }
+]

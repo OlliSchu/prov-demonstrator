@@ -1,0 +1,26 @@
+{
+  "name": "prov-demonstrator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turtle snapshots and SPARQL queries for two spatial provenance patterns.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "query": "node scripts/query.mjs",
+    "counts": "node scripts/counts.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test",
+    "test:cq": "node --test tests/cq.test.mjs",
+    "validate": "npm run format:check && npm test"
+  },
+  "dependencies": {
+    "oxigraph": "^0.5.9"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.6"
+  }
+}

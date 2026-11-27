@@ -1,0 +1,27 @@
+[
+  {
+    "appearance": "http://example.org/scene/ap_3",
+    "p": "http://www.w3.org/ns/prov#wasGeneratedBy",
+    "o": "http://example.org/scene/act_4"
+  },
+  {
+    "appearance": "http://example.org/scene/ap_3",
+    "p": "https://w3id.org/gom#hasTransformationMatrix",
+    "o": "[1,0,0,0,0,1,0,0,0,0,1,0,-1.907,2.213,-0.887,1]^^https://w3id.org/gom#columnMajorArray"
+  },
+  {
+    "appearance": "http://example.org/scene/ap_3",
+    "p": "https://w3id.org/spot#appearsIn",
+    "o": "http://example.org/scene/room_1"
+  },
+  {
+    "appearance": "http://example.org/scene/ap_3",
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "http://www.w3.org/ns/prov#Entity"
+  },
+  {
+    "appearance": "http://example.org/scene/ap_3",
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "https://w3id.org/spot#EntityAppearance"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "actLabel": "Directional refinement in the office",
+    "agent": "http://example.org/scene/agent_1",
+    "origin": "http://example.org/scene/bpm_v2_x_min",
+    "time": "2025-01-20T14:02:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "agentLabel": "Surveyor",
+    "activity": "http://example.org/scene/act_2",
+    "source": "http://example.org/scene/plan_1"
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "title": "PROV Demonstrator: Provenance Patterns for Spatial Statements",
+  "upload_type": "dataset",
+  "version": "0.1.0",
+  "description": "<p>The PROV Demonstrator contains a four-step scenario and four provenance competency questions. The scenario follows one damage location from a qualitative SPOT-AM description to a quantitative SPOT-SG transformation matrix. PROV-O records who made each spatial statement, when, and from which sources.</p><p>The repository models the scenario with two patterns. Direct Provenance (RDF 1.1) gives each revised resource a new IRI. Reified Provenance (RDF 1.2, asserted-current) keeps only the current statements asserted and records superseded statements as triple terms of their reifiers.</p><p>The archive contains the Turtle snapshot of each step (data/), the SPARQL queries with their expected results and a triple-count query (queries/), two command-line tools that run the queries and count the triples in a local Oxigraph store (scripts/), and the tests (tests/).</p>",
+  "creators": [
+    {
+      "name": "Schulz, Oliver",
+      "affiliation": "Design Computation, RWTH Aachen University",
+      "orcid": "0000-0002-4722-4621"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "provenance",
+    "PROV-O",
+    "RDF 1.2",
+    "triple terms",
+    "reification",
+    "SPOT",
+    "SPOT-AM",
+    "SPOT-SG",
+    "SPARQL",
+    "competency questions",
+    "Linked Building Data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24599706",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://ceur-ws.org/Vol-3213/paper08.pdf",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://linkedbuildingdata.net/ldac2021/files/papers/CIB_W78_2021_paper_122.pdf",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://ceur-ws.org/Vol-3633/paper2.pdf",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://w3id.org/spot",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.w3.org/TR/prov-o/",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "The code in scripts/ and tests/ is licensed under the MIT license. The SPOT ontologies were developed during the SPP 100+ Raumlink and Spatio-B-RAG projects, funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation), project numbers 501812634 and 562882930."
+}

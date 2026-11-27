@@ -1,0 +1,15 @@
+# CQ-P1: What is the current state of a space and of all resources that spatially describe it?
+#
+# Variant: reified provenance (RDF 1.2, asserted-current).
+# The asserted graph holds only the current state, so the query reads the
+# asserted triples of the appearance. It does not need the provenance layer.
+
+PREFIX spot: <https://w3id.org/spot#>
+PREFIX ex:   <http://example.org/scene/>
+
+SELECT ?appearance ?p ?o
+WHERE {
+  ex:dmg_1 spot:hasAppearance ?appearance .
+  
+  ?appearance ?p ?o .
+}

@@ -1,0 +1,30 @@
+# CQ-P2: Which spatial statements about this space have been changed over time, when, by whom, and from which value to which?
+#
+# Variant: reified provenance (RDF 1.2, asserted-current).
+# Every change is a reifier with prov:wasRevisionOf. Its triple term holds the
+# new value, and the triple term of the revised reifier holds the old value.
+
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX spot:     <https://w3id.org/spot#>
+PREFIX spot-am:  <https://w3id.org/spot/am#>
+PREFIX ex:       <http://example.org/scene/>
+
+SELECT ?activity ?time ?agentOld ?agent ?s ?p_old ?o_old ?p_new ?o_new
+WHERE {
+  ex:dmg_1 ( spot:hasAppearance
+           | (spot:hasXAxis|spot:hasYAxis|spot:hasZAxis)
+             / spot-am:hasBoundaryPoint
+             / ^spot-am:hasSourcePoint ) ?s .
+
+  ?activity a prov:Activity ;
+            prov:wasAssociatedWith ?agent ;
+            prov:endedAtTime ?time .
+
+  ?new prov:wasGeneratedBy ?activity ;
+       prov:wasRevisionOf ?old ;
+       rdf:reifies <<( ?s ?p_new ?o_new )>> .
+  ?old rdf:reifies <<( ?s ?p_old ?o_old )>> ;
+       prov:wasGeneratedBy/prov:wasAssociatedWith ?agentOld .
+}
+ORDER BY ?time ?s

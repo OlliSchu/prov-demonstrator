@@ -1,0 +1,109 @@
+cff-version: 1.2.0
+message: "If you use this dataset, cite it with the metadata in this file."
+type: dataset
+title: "PROV Demonstrator: Provenance Patterns for Spatial Statements"
+abstract: >-
+  The PROV Demonstrator contains a four-step scenario and four provenance
+  competency questions. The scenario follows one damage location from a
+  qualitative SPOT-AM description to a quantitative SPOT-SG transformation
+  matrix. PROV-O records who made each spatial statement, when, and from
+  which sources. The repository models the scenario with two patterns:
+  Direct Provenance (RDF 1.1, one new resource per revision) and Reified
+  Provenance (RDF 1.2 triple terms, asserted-current). It contains the
+  Turtle snapshot of each step, the SPARQL queries with their expected
+  results, a SPARQL query that counts domain and provenance triples, two
+  command-line tools that run the queries and count the triples in a local
+  Oxigraph store, and the tests.
+authors:
+  - family-names: Schulz
+    given-names: Oliver
+    affiliation: "Design Computation, RWTH Aachen University"
+    orcid: "https://orcid.org/0000-0002-4722-4621"
+version: 0.1.0
+license:
+  - CC-BY-4.0
+  - MIT
+repository-code: "https://github.com/OlliSchu/prov-demonstrator"
+keywords:
+  - provenance
+  - PROV-O
+  - RDF 1.2
+  - triple terms
+  - reification
+  - SPOT
+  - SPOT-AM
+  - SPOT-SG
+  - SPARQL
+  - competency questions
+  - Linked Building Data
+references:
+  - type: dataset
+    title: "SPOT Demonstrator: Domhof 6 Dataset and Spatial Competency Questions"
+    authors:
+      - family-names: Schulz
+        given-names: Oliver
+        affiliation: "Design Computation, RWTH Aachen University"
+        orcid: "https://orcid.org/0000-0002-4722-4621"
+    version: 0.1.0
+    doi: 10.5281/zenodo.24599706
+  - type: conference-paper
+    title: "Towards Describing Version History of BCF Data in the Semantic Web"
+    authors:
+      - family-names: Oraskari
+        given-names: Jyrki
+      - family-names: Schulz
+        given-names: Oliver
+      - family-names: Beetz
+        given-names: Jakob
+    collection-title: "Proceedings of the 10th Linked Data in Architecture and Construction Workshop"
+    collection-type: proceedings
+    volume: 3213
+    start: 87
+    end: 98
+    year: 2022
+    publisher:
+      name: CEUR-WS.org
+    url: "https://ceur-ws.org/Vol-3213/paper08.pdf"
+  - type: conference-paper
+    title: "bcfOWL: A BIM Collaboration Ontology"
+    authors:
+      - family-names: Schulz
+        given-names: Oliver
+      - family-names: Oraskari
+        given-names: Jyrki
+      - family-names: Beetz
+        given-names: Jakob
+    collection-title: "Proceedings of the 9th Linked Data in Architecture and Construction Workshop"
+    start: 142
+    end: 153
+    year: 2021
+    url: "https://linkedbuildingdata.net/ldac2021/files/papers/CIB_W78_2021_paper_122.pdf"
+  - type: conference-paper
+    title: "Lessons Learned from Designing and Using bcfOWL"
+    authors:
+      - family-names: Schulz
+        given-names: Oliver
+      - family-names: Oraskari
+        given-names: Jyrki
+      - family-names: Beetz
+        given-names: Jakob
+    collection-title: "Proceedings of the 11th Linked Data in Architecture and Construction Workshop"
+    collection-type: proceedings
+    volume: 3633
+    start: 23
+    end: 34
+    year: 2023
+    publisher:
+      name: CEUR-WS.org
+    url: "https://ceur-ws.org/Vol-3633/paper2.pdf"
+  - type: generic
+    title: "SPOT: Space Types Ontology"
+    url: "https://w3id.org/spot"
+    repository-code: "https://github.com/Design-Computation-RWTH/spot"
+    authors:
+      - name: "Design Computation, RWTH Aachen University"
+  - type: standard
+    title: "PROV-O: The PROV Ontology"
+    url: "https://www.w3.org/TR/prov-o/"
+    authors:
+      - name: "W3C Provenance Working Group"

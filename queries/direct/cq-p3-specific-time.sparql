@@ -1,0 +1,33 @@
+# CQ-P3: How was this space spatially described at time X?
+#
+# Variant: direct provenance (RDF 1.1).
+# Time X is 2025-06-01. A resource is part of the state if it was generated
+# before X and not invalidated before X.
+
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX spot:     <https://w3id.org/spot#>
+PREFIX spot-am:  <https://w3id.org/spot/am#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX ex:       <http://example.org/scene/>
+
+SELECT ?s ?p ?o
+WHERE {
+  BIND("2025-06-01T00:00:00Z"^^xsd:dateTime AS ?tX)
+
+  ex:dmg_1 ( spot:hasAppearance
+           | spot:hasAppearance
+             /(spot-am:hasAxisMapping|spot-am:hasBoundaryPointMapping) ) ?s .
+
+  ?s prov:wasGeneratedBy/prov:endedAtTime ?tGen .
+  OPTIONAL { ?s prov:wasInvalidatedBy/prov:endedAtTime ?tInv }
+  FILTER(?tGen <= ?tX)
+  FILTER(!BOUND(?tInv) || ?tInv > ?tX)
+
+  ?s ?p ?o .
+
+  OPTIONAL { ?o prov:wasGeneratedBy/prov:endedAtTime ?tGenO }
+  OPTIONAL { ?o prov:wasInvalidatedBy/prov:endedAtTime ?tInvO }
+  FILTER(!BOUND(?tGenO) || ?tGenO <= ?tX)
+  FILTER(!BOUND(?tInvO) || ?tInvO > ?tX)
+}
+ORDER BY ?s ?p

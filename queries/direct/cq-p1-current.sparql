@@ -1,0 +1,18 @@
+# CQ-P1: What is the current state of a space and of all resources that spatially describe it?
+#
+# Variant: direct provenance (RDF 1.1).
+# The current appearance of ex:dmg_1 is the one that no activity invalidated.
+# The query also hides statements whose object is invalidated.
+
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX spot: <https://w3id.org/spot#>
+PREFIX ex:   <http://example.org/scene/>
+
+SELECT ?appearance ?p ?o
+WHERE {
+  ex:dmg_1 spot:hasAppearance ?appearance .
+  FILTER NOT EXISTS { ?appearance prov:wasInvalidatedBy ?x }
+
+  ?appearance ?p ?o .
+  FILTER NOT EXISTS { ?o prov:wasInvalidatedBy ?y }
+}

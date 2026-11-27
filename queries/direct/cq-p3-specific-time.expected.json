@@ -1,0 +1,287 @@
+[
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "http://www.w3.org/ns/prov#Entity",
+    "s": "http://example.org/scene/am_x"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "https://w3id.org/spot/am#AxisMapping",
+    "s": "http://example.org/scene/am_x"
+  },
+  {
+    "p": "http://www.w3.org/ns/prov#wasGeneratedBy",
+    "o": "http://example.org/scene/act_1",
+    "s": "http://example.org/scene/am_x"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasAccuracy",
+    "o": "https://w3id.org/spot/am#Exact",
+    "s": "http://example.org/scene/am_x"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasAxisRelationType",
+    "o": "https://w3id.org/spot/am#Codirectional",
+    "s": "http://example.org/scene/am_x"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasSourceAxis",
+    "o": "http://example.org/scene/dmg_1_ax",
+    "s": "http://example.org/scene/am_x"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasTargetAxis",
+    "o": "http://example.org/scene/room_1_ax",
+    "s": "http://example.org/scene/am_x"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "http://www.w3.org/ns/prov#Entity",
+    "s": "http://example.org/scene/am_y"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "https://w3id.org/spot/am#AxisMapping",
+    "s": "http://example.org/scene/am_y"
+  },
+  {
+    "p": "http://www.w3.org/ns/prov#wasGeneratedBy",
+    "o": "http://example.org/scene/act_1",
+    "s": "http://example.org/scene/am_y"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasAccuracy",
+    "o": "https://w3id.org/spot/am#Exact",
+    "s": "http://example.org/scene/am_y"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasAxisRelationType",
+    "o": "https://w3id.org/spot/am#Codirectional",
+    "s": "http://example.org/scene/am_y"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasSourceAxis",
+    "o": "http://example.org/scene/dmg_1_ay",
+    "s": "http://example.org/scene/am_y"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasTargetAxis",
+    "o": "http://example.org/scene/room_1_ay",
+    "s": "http://example.org/scene/am_y"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "http://www.w3.org/ns/prov#Entity",
+    "s": "http://example.org/scene/am_z"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "https://w3id.org/spot/am#AxisMapping",
+    "s": "http://example.org/scene/am_z"
+  },
+  {
+    "p": "http://www.w3.org/ns/prov#wasGeneratedBy",
+    "o": "http://example.org/scene/act_1",
+    "s": "http://example.org/scene/am_z"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasAccuracy",
+    "o": "https://w3id.org/spot/am#Exact",
+    "s": "http://example.org/scene/am_z"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasAxisRelationType",
+    "o": "https://w3id.org/spot/am#Codirectional",
+    "s": "http://example.org/scene/am_z"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasSourceAxis",
+    "o": "http://example.org/scene/dmg_1_az",
+    "s": "http://example.org/scene/am_z"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasTargetAxis",
+    "o": "http://example.org/scene/room_1_az",
+    "s": "http://example.org/scene/am_z"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "http://www.w3.org/ns/prov#Entity",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "https://w3id.org/spot#EntityAppearance",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "p": "http://www.w3.org/ns/prov#wasGeneratedBy",
+    "o": "http://example.org/scene/act_1",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "p": "http://www.w3.org/ns/prov#wasInvalidatedBy",
+    "o": "http://example.org/scene/act_3",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "p": "https://w3id.org/spot#appearsIn",
+    "o": "http://example.org/scene/room_1",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/am_z",
+    "p": "https://w3id.org/spot/am#hasAxisMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/am_y",
+    "p": "https://w3id.org/spot/am#hasAxisMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/am_x",
+    "p": "https://w3id.org/spot/am#hasAxisMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/bpm_v2_y_max",
+    "p": "https://w3id.org/spot/am#hasBoundaryPointMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/bpm_v2_y_min",
+    "p": "https://w3id.org/spot/am#hasBoundaryPointMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/bpm_v2_x_max",
+    "p": "https://w3id.org/spot/am#hasBoundaryPointMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/bpm_v2_x_min",
+    "p": "https://w3id.org/spot/am#hasBoundaryPointMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "http://www.w3.org/ns/prov#Entity",
+    "s": "http://example.org/scene/bpm_v2_x_max"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "https://w3id.org/spot/am#BoundaryPointMapping",
+    "s": "http://example.org/scene/bpm_v2_x_max"
+  },
+  {
+    "p": "http://www.w3.org/ns/prov#wasGeneratedBy",
+    "o": "http://example.org/scene/act_2",
+    "s": "http://example.org/scene/bpm_v2_x_max"
+  },
+  {
+    "p": "https://w3id.org/reloc#containedInLeft",
+    "o": "http://example.org/scene/room_1",
+    "s": "http://example.org/scene/bpm_v2_x_max"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasAccuracy",
+    "o": "https://w3id.org/spot/am#Approximate",
+    "s": "http://example.org/scene/bpm_v2_x_max"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasSourcePoint",
+    "o": "http://example.org/scene/dmg_1_x_max",
+    "s": "http://example.org/scene/bpm_v2_x_max"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "http://www.w3.org/ns/prov#Entity",
+    "s": "http://example.org/scene/bpm_v2_x_min"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "https://w3id.org/spot/am#BoundaryPointMapping",
+    "s": "http://example.org/scene/bpm_v2_x_min"
+  },
+  {
+    "p": "http://www.w3.org/ns/prov#wasGeneratedBy",
+    "o": "http://example.org/scene/act_2",
+    "s": "http://example.org/scene/bpm_v2_x_min"
+  },
+  {
+    "p": "https://w3id.org/reloc#containedInLeft",
+    "o": "http://example.org/scene/room_1",
+    "s": "http://example.org/scene/bpm_v2_x_min"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasAccuracy",
+    "o": "https://w3id.org/spot/am#Approximate",
+    "s": "http://example.org/scene/bpm_v2_x_min"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasSourcePoint",
+    "o": "http://example.org/scene/dmg_1_x_min",
+    "s": "http://example.org/scene/bpm_v2_x_min"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "http://www.w3.org/ns/prov#Entity",
+    "s": "http://example.org/scene/bpm_v2_y_max"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "https://w3id.org/spot/am#BoundaryPointMapping",
+    "s": "http://example.org/scene/bpm_v2_y_max"
+  },
+  {
+    "p": "http://www.w3.org/ns/prov#wasGeneratedBy",
+    "o": "http://example.org/scene/act_2",
+    "s": "http://example.org/scene/bpm_v2_y_max"
+  },
+  {
+    "p": "https://w3id.org/reloc#containedInRear",
+    "o": "http://example.org/scene/room_1",
+    "s": "http://example.org/scene/bpm_v2_y_max"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasAccuracy",
+    "o": "https://w3id.org/spot/am#Approximate",
+    "s": "http://example.org/scene/bpm_v2_y_max"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasSourcePoint",
+    "o": "http://example.org/scene/dmg_1_y_max",
+    "s": "http://example.org/scene/bpm_v2_y_max"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "http://www.w3.org/ns/prov#Entity",
+    "s": "http://example.org/scene/bpm_v2_y_min"
+  },
+  {
+    "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "o": "https://w3id.org/spot/am#BoundaryPointMapping",
+    "s": "http://example.org/scene/bpm_v2_y_min"
+  },
+  {
+    "p": "http://www.w3.org/ns/prov#wasGeneratedBy",
+    "o": "http://example.org/scene/act_2",
+    "s": "http://example.org/scene/bpm_v2_y_min"
+  },
+  {
+    "p": "https://w3id.org/reloc#containedInRear",
+    "o": "http://example.org/scene/room_1",
+    "s": "http://example.org/scene/bpm_v2_y_min"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasAccuracy",
+    "o": "https://w3id.org/spot/am#Approximate",
+    "s": "http://example.org/scene/bpm_v2_y_min"
+  },
+  {
+    "p": "https://w3id.org/spot/am#hasSourcePoint",
+    "o": "http://example.org/scene/dmg_1_y_min",
+    "s": "http://example.org/scene/bpm_v2_y_min"
+  }
+]

@@ -1,0 +1,22 @@
+# CQ-P4: Given a spatial statement, who made it, and on which sources was it based?
+#
+# Variant: reified provenance (RDF 1.2, asserted-current).
+# The statement is (ex:bpm_x_min reloc:containedInLeft ex:room_1). The query
+# reads the activity of the reifier of this triple term.
+
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX reloc:    <https://w3id.org/reloc#>
+PREFIX ex:       <http://example.org/scene/>
+
+SELECT ?agent ?agentLabel ?activity ?actLabel ?time ?source
+WHERE {
+  ?a rdf:reifies <<( ex:bpm_x_min reloc:containedInLeft ex:room_1 )>> ;
+     prov:wasGeneratedBy ?activity .
+  ?activity rdfs:label ?actLabel ;
+            prov:endedAtTime ?time ;
+            prov:wasAssociatedWith ?agent ;
+            prov:used ?source .
+  ?agent rdfs:label ?agentLabel .
+}

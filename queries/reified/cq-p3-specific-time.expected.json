@@ -1,0 +1,62 @@
+[
+  {
+    "s": "http://example.org/scene/ap_1",
+    "o": "http://example.org/scene/room_1",
+    "p": "https://w3id.org/spot#appearsIn"
+  },
+  {
+    "o": "http://example.org/scene/am_z",
+    "p": "https://w3id.org/spot/am#hasAxisMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/am_y",
+    "p": "https://w3id.org/spot/am#hasAxisMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/am_x",
+    "p": "https://w3id.org/spot/am#hasAxisMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/bpm_y_max",
+    "p": "https://w3id.org/spot/am#hasBoundaryPointMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/bpm_y_min",
+    "p": "https://w3id.org/spot/am#hasBoundaryPointMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/bpm_x_max",
+    "p": "https://w3id.org/spot/am#hasBoundaryPointMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/bpm_x_min",
+    "p": "https://w3id.org/spot/am#hasBoundaryPointMapping",
+    "s": "http://example.org/scene/ap_1"
+  },
+  {
+    "o": "http://example.org/scene/room_1",
+    "s": "http://example.org/scene/bpm_x_max",
+    "p": "https://w3id.org/reloc#containedInLeft"
+  },
+  {
+    "o": "http://example.org/scene/room_1",
+    "s": "http://example.org/scene/bpm_x_min",
+    "p": "https://w3id.org/reloc#containedInLeft"
+  },
+  {
+    "o": "http://example.org/scene/room_1",
+    "s": "http://example.org/scene/bpm_y_max",
+    "p": "https://w3id.org/reloc#containedInRear"
+  },
+  {
+    "o": "http://example.org/scene/room_1",
+    "s": "http://example.org/scene/bpm_y_min",
+    "p": "https://w3id.org/reloc#containedInRear"
+  }
+]

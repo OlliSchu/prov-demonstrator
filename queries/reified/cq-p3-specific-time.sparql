@@ -1,0 +1,39 @@
+# CQ-P3: How was this space spatially described at time X?
+#
+# Variant: reified provenance (RDF 1.2, asserted-current).
+# Time X is 2025-06-01. A statement is part of the state if its reifier was
+# generated before X and not invalidated before X. The UNION adds one
+# statement without a reifier, spot:appearsIn. Its time is the time of the
+# activity that generated its resource.
+
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX spot:     <https://w3id.org/spot#>
+PREFIX spot-am:  <https://w3id.org/spot/am#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX ex:       <http://example.org/scene/>
+
+SELECT ?s ?p ?o
+WHERE {
+  BIND("2025-06-01T00:00:00Z"^^xsd:dateTime AS ?tX)
+
+  ex:dmg_1 ( spot:hasAppearance
+           | (spot:hasXAxis|spot:hasYAxis|spot:hasZAxis)
+             / spot-am:hasBoundaryPoint
+             / ^spot-am:hasSourcePoint ) ?s .
+  {
+    ?a rdf:reifies <<( ?s ?p ?o )>> ;
+       prov:wasGeneratedBy/prov:endedAtTime ?tGen .
+    OPTIONAL { ?a prov:wasInvalidatedBy/prov:endedAtTime ?tInv }
+  }
+  UNION
+  {
+    ?s spot:appearsIn ?o .
+    BIND(spot:appearsIn AS ?p)
+    ?s prov:wasGeneratedBy/prov:endedAtTime ?tGen .
+  }
+
+  FILTER(?tGen <= ?tX)
+  FILTER(!BOUND(?tInv) || ?tInv > ?tX)
+}
+ORDER BY ?s ?p

@@ -1,0 +1,48 @@
+# CQ-P2: Which spatial statements about this space have been changed over time, when, by whom, and from which value to which?
+#
+# Variant: direct provenance (RDF 1.1).
+# Every revision is a new resource that points to its predecessor with
+# prov:wasRevisionOf. The query compares the statements of both versions.
+
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX spot:     <https://w3id.org/spot#>
+PREFIX spot-am:  <https://w3id.org/spot/am#>
+PREFIX ex:       <http://example.org/scene/>
+
+SELECT ?activity ?time ?agent ?old ?new ?change ?p ?o
+WHERE {
+  {
+    ex:dmg_1 ( spot:hasAppearance
+             | spot:hasAppearance
+               /(spot-am:hasAxisMapping|spot-am:hasBoundaryPointMapping) ) ?new .
+    ?new prov:wasRevisionOf ?old ; prov:wasGeneratedBy ?activity .
+    ?activity prov:endedAtTime ?time .
+
+    ?old ?p ?o .
+    MINUS { ?new ?p ?o }
+
+    # Hide edges whose target was already invalid before this activity.
+    FILTER NOT EXISTS {
+      ?o prov:wasInvalidatedBy/prov:endedAtTime ?tInvO .
+      FILTER(?tInvO < ?time)
+    }
+    BIND("removed" AS ?change)
+  }
+  UNION
+  {
+    ex:dmg_1 ( spot:hasAppearance
+             | spot:hasAppearance
+               /(spot-am:hasAxisMapping|spot-am:hasBoundaryPointMapping) ) ?new .
+    ?new prov:wasRevisionOf ?old ; prov:wasGeneratedBy ?activity .
+    ?activity prov:endedAtTime ?time .
+
+    ?new ?p ?o .
+    MINUS { ?old ?p ?o }
+    BIND("added" AS ?change)
+  }
+
+  ?activity prov:wasAssociatedWith ?agent .
+
+  FILTER(?p NOT IN (prov:wasGeneratedBy, prov:wasInvalidatedBy, prov:wasRevisionOf))
+}
+ORDER BY ?time ?new DESC(?change)

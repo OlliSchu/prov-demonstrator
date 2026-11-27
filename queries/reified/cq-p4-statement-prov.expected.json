@@ -1,0 +1,10 @@
+[
+  {
+    "agentLabel": "Surveyor",
+    "activity": "http://example.org/scene/act_2",
+    "time": "2025-01-20T14:02:00Z^^http://www.w3.org/2001/XMLSchema#dateTime",
+    "agent": "http://example.org/scene/agent_1",
+    "source": "http://example.org/scene/plan_1",
+    "actLabel": "Directional refinement in the office"
+  }
+]

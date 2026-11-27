@@ -1,0 +1,218 @@
+# Direct provenance after step 2. The surveyor narrows the location to the rear left of Room 1.
+
+@prefix dot:      <https://w3id.org/dot#> .
+@prefix gom:      <https://w3id.org/gom#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix qudt:     <http://qudt.org/schema/qudt/> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix reloc:    <https://w3id.org/reloc#> .
+@prefix spot:     <https://w3id.org/spot#> .
+@prefix spot-am:  <https://w3id.org/spot/am#> .
+@prefix spot-sg:  <https://w3id.org/spot/sg#> .
+@prefix unit:     <http://qudt.org/vocab/unit/> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:       <http://example.org/scene/> .
+
+ex:room_1
+    a spot:VolumeSpace ;
+    a spot:EntitySpace ;
+    rdfs:label "Room_1"^^xsd:string ;
+    qudt:hasUnit unit:M ;
+    spot-sg:hasBoundingBox "[-2.478374,-3.405834,-1.975523,2.478374,3.405834,1.975523]"^^spot-sg:boundingBoxArray ;
+    spot:hasXAxis ex:room_1_ax ;
+    spot:hasYAxis ex:room_1_ay ;
+    spot:hasZAxis ex:room_1_az .
+
+ex:room_1_ax  a spot:Axis ; rdfs:label "X axis of Room_1"^^xsd:string ; spot:hasDirection spot:Right .
+ex:room_1_ay  a spot:Axis ; rdfs:label "Y axis of Room_1"^^xsd:string ; spot:hasDirection spot:Rear .
+ex:room_1_az  a spot:Axis ; rdfs:label "Z axis of Room_1"^^xsd:string ; spot:hasDirection spot:Top .
+
+ex:agent_1  a prov:Agent ; a prov:Person ; rdfs:label "Surveyor"^^xsd:string .
+ex:agent_2  a prov:Agent ; a prov:Person ; rdfs:label "Architect"^^xsd:string .
+
+ex:act_1
+    a prov:Activity ;
+    rdfs:label "On-site damage survey"^^xsd:string ;
+    prov:endedAtTime "2024-03-12T10:15:00Z"^^xsd:dateTime ;
+    prov:used ex:plan_1 ;
+    prov:wasAssociatedWith ex:agent_1 .
+
+ex:act_2
+    a prov:Activity ;
+    rdfs:label "Directional refinement in the office"^^xsd:string ;
+    prov:endedAtTime "2025-01-20T14:02:00Z"^^xsd:dateTime ;
+    prov:used ex:plan_1 ;
+    prov:wasAssociatedWith ex:agent_1 .
+
+# A source that existed before the survey. act_1 did not generate it.
+ex:plan_1
+    a spot:DocumentSpace ;
+    a prov:Entity ;
+    rdfs:label "Existing-condition floor plan"^^xsd:string .
+
+ex:photo_1
+    a prov:Entity ;
+    rdfs:label "Photograph of Damage_1"^^xsd:string ;
+    prov:wasGeneratedBy ex:act_1 .
+
+ex:dmg_1
+    a spot:PointSpace ;
+    a spot:EntitySpace ;
+    a prov:Entity ;
+    rdfs:label "Damage_1"^^xsd:string ;
+    qudt:hasUnit unit:M ;
+    spot:hasAppearance ex:ap_1 ;
+    spot:hasXAxis ex:dmg_1_ax ;
+    spot:hasYAxis ex:dmg_1_ay ;
+    spot:hasZAxis ex:dmg_1_az ;
+    spot:represents ex:damage_1 ;
+    prov:wasGeneratedBy ex:act_1 .
+
+ex:damage_1
+    a dot:Damage ;
+    a prov:Entity ;
+    rdfs:label "Damage_1"^^xsd:string ;
+    prov:wasGeneratedBy ex:act_1 .
+
+ex:dmg_1_ax
+    a spot:Axis ;
+    a prov:Entity ;
+    rdfs:label "X axis of Damage_1"^^xsd:string ;
+    spot-am:hasBoundaryPoint ex:dmg_1_x_min ;
+    spot-am:hasBoundaryPoint ex:dmg_1_x_max ;
+    prov:wasGeneratedBy ex:act_1 .
+
+ex:dmg_1_ay
+    a spot:Axis ;
+    a prov:Entity ;
+    rdfs:label "Y axis of Damage_1"^^xsd:string ;
+    spot-am:hasBoundaryPoint ex:dmg_1_y_min ;
+    spot-am:hasBoundaryPoint ex:dmg_1_y_max ;
+    prov:wasGeneratedBy ex:act_1 .
+
+ex:dmg_1_az
+    a spot:Axis ;
+    a prov:Entity ;
+    rdfs:label "Z axis of Damage_1"^^xsd:string ;
+    prov:wasGeneratedBy ex:act_1 .
+
+ex:dmg_1_x_min  a spot-am:MinBoundaryPoint ; a prov:Entity ; rdfs:label "X min of Damage_1"^^xsd:string ; prov:wasGeneratedBy ex:act_1 .
+ex:dmg_1_x_max  a spot-am:MaxBoundaryPoint ; a prov:Entity ; rdfs:label "X max of Damage_1"^^xsd:string ; prov:wasGeneratedBy ex:act_1 .
+ex:dmg_1_y_min  a spot-am:MinBoundaryPoint ; a prov:Entity ; rdfs:label "Y min of Damage_1"^^xsd:string ; prov:wasGeneratedBy ex:act_1 .
+ex:dmg_1_y_max  a spot-am:MaxBoundaryPoint ; a prov:Entity ; rdfs:label "Y max of Damage_1"^^xsd:string ; prov:wasGeneratedBy ex:act_1 .
+
+ex:am_x
+    a spot-am:AxisMapping ;
+    a prov:Entity ;
+    spot-am:hasAccuracy spot-am:Exact ;
+    spot-am:hasAxisRelationType spot-am:Codirectional ;
+    spot-am:hasSourceAxis ex:dmg_1_ax ;
+    spot-am:hasTargetAxis ex:room_1_ax ;
+    prov:wasGeneratedBy ex:act_1 .
+
+ex:am_y
+    a spot-am:AxisMapping ;
+    a prov:Entity ;
+    spot-am:hasAccuracy spot-am:Exact ;
+    spot-am:hasAxisRelationType spot-am:Codirectional ;
+    spot-am:hasSourceAxis ex:dmg_1_ay ;
+    spot-am:hasTargetAxis ex:room_1_ay ;
+    prov:wasGeneratedBy ex:act_1 .
+
+ex:am_z
+    a spot-am:AxisMapping ;
+    a prov:Entity ;
+    spot-am:hasAccuracy spot-am:Exact ;
+    spot-am:hasAxisRelationType spot-am:Codirectional ;
+    spot-am:hasSourceAxis ex:dmg_1_az ;
+    spot-am:hasTargetAxis ex:room_1_az ;
+    prov:wasGeneratedBy ex:act_1 .
+
+ex:ap_1
+    a spot:EntityAppearance ;
+    a prov:Entity ;
+    spot:appearsIn ex:room_1 ;
+    spot-am:hasAxisMapping ex:am_x ;
+    spot-am:hasAxisMapping ex:am_y ;
+    spot-am:hasAxisMapping ex:am_z ;
+    spot-am:hasBoundaryPointMapping ex:bpm_v1_x_min ;
+    spot-am:hasBoundaryPointMapping ex:bpm_v1_x_max ;
+    spot-am:hasBoundaryPointMapping ex:bpm_v1_y_min ;
+    spot-am:hasBoundaryPointMapping ex:bpm_v1_y_max ;
+    spot-am:hasBoundaryPointMapping ex:bpm_v2_x_min ;
+    spot-am:hasBoundaryPointMapping ex:bpm_v2_x_max ;
+    spot-am:hasBoundaryPointMapping ex:bpm_v2_y_min ;
+    spot-am:hasBoundaryPointMapping ex:bpm_v2_y_max ;
+    prov:wasGeneratedBy ex:act_1 .
+
+ex:bpm_v1_x_min
+    a spot-am:BoundaryPointMapping ;
+    a prov:Entity ;
+    spot-am:hasAccuracy spot-am:Approximate ;
+    spot-am:hasSourcePoint ex:dmg_1_x_min ;
+    reloc:containedIn ex:room_1 ;
+    prov:wasGeneratedBy ex:act_1 ;
+    prov:wasInvalidatedBy ex:act_2 .
+
+ex:bpm_v1_x_max
+    a spot-am:BoundaryPointMapping ;
+    a prov:Entity ;
+    spot-am:hasAccuracy spot-am:Approximate ;
+    spot-am:hasSourcePoint ex:dmg_1_x_max ;
+    reloc:containedIn ex:room_1 ;
+    prov:wasGeneratedBy ex:act_1 ;
+    prov:wasInvalidatedBy ex:act_2 .
+
+ex:bpm_v1_y_min
+    a spot-am:BoundaryPointMapping ;
+    a prov:Entity ;
+    spot-am:hasAccuracy spot-am:Approximate ;
+    spot-am:hasSourcePoint ex:dmg_1_y_min ;
+    reloc:containedIn ex:room_1 ;
+    prov:wasGeneratedBy ex:act_1 ;
+    prov:wasInvalidatedBy ex:act_2 .
+
+ex:bpm_v1_y_max
+    a spot-am:BoundaryPointMapping ;
+    a prov:Entity ;
+    spot-am:hasAccuracy spot-am:Approximate ;
+    spot-am:hasSourcePoint ex:dmg_1_y_max ;
+    reloc:containedIn ex:room_1 ;
+    prov:wasGeneratedBy ex:act_1 ;
+    prov:wasInvalidatedBy ex:act_2 .
+
+ex:bpm_v2_x_min
+    a spot-am:BoundaryPointMapping ;
+    a prov:Entity ;
+    spot-am:hasAccuracy spot-am:Approximate ;
+    spot-am:hasSourcePoint ex:dmg_1_x_min ;
+    reloc:containedInLeft ex:room_1 ;
+    prov:wasGeneratedBy ex:act_2 ;
+    prov:wasRevisionOf ex:bpm_v1_x_min .
+
+ex:bpm_v2_x_max
+    a spot-am:BoundaryPointMapping ;
+    a prov:Entity ;
+    spot-am:hasAccuracy spot-am:Approximate ;
+    spot-am:hasSourcePoint ex:dmg_1_x_max ;
+    reloc:containedInLeft ex:room_1 ;
+    prov:wasGeneratedBy ex:act_2 ;
+    prov:wasRevisionOf ex:bpm_v1_x_max .
+
+ex:bpm_v2_y_min
+    a spot-am:BoundaryPointMapping ;
+    a prov:Entity ;
+    spot-am:hasAccuracy spot-am:Approximate ;
+    spot-am:hasSourcePoint ex:dmg_1_y_min ;
+    reloc:containedInRear ex:room_1 ;
+    prov:wasGeneratedBy ex:act_2 ;
+    prov:wasRevisionOf ex:bpm_v1_y_min .
+
+ex:bpm_v2_y_max
+    a spot-am:BoundaryPointMapping ;
+    a prov:Entity ;
+    spot-am:hasAccuracy spot-am:Approximate ;
+    spot-am:hasSourcePoint ex:dmg_1_y_max ;
+    reloc:containedInRear ex:room_1 ;
+    prov:wasGeneratedBy ex:act_2 ;
+    prov:wasRevisionOf ex:bpm_v1_y_max .
